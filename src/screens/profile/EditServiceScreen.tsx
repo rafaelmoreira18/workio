@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function EditServiceScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Edit Service</Text>
+      <Text style={styles.text}>Editar Serviço</Text>
     </View>
   );
 }

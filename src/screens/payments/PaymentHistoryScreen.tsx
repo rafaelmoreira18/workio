@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function PaymentHistoryScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Payment History</Text>
+      <Text style={styles.text}>Histórico de Pagamentos</Text>
     </View>
   );
 }

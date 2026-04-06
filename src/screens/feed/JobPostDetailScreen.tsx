@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function JobPostDetailScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Job Post Detail</Text>
+      <Text style={styles.text}>Detalhes da Vaga</Text>
     </View>
   );
 }

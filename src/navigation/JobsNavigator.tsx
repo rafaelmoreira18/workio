@@ -9,6 +9,7 @@ import BrowseJobsScreen from '@/screens/jobs/BrowseJobsScreen';
 import MyBidsScreen from '@/screens/jobs/MyBidsScreen';
 import BidDetailScreen from '@/screens/jobs/BidDetailScreen';
 import BidsListScreen from '@/screens/jobs/BidsListScreen';
+import SendProposalScreen from '@/screens/jobs/SendProposalScreen';
 import { colors } from '@/theme';
 
 const Stack = createNativeStackNavigator<JobsStackParamList>();
@@ -22,30 +23,39 @@ export default function JobsNavigator() {
         headerTitleStyle: { fontWeight: '600' },
       }}
     >
-      <Stack.Screen name="JobList" component={JobListScreen} options={{ title: 'Jobs' }} />
+      <Stack.Screen name="JobList" component={JobListScreen} options={{ title: 'Vagas' }} />
       <Stack.Screen
         name="JobPostDetail"
         component={JobPostDetailScreen}
-        options={{ title: 'Job Details' }}
+        options={{ title: 'Detalhes da Vaga' }}
       />
       <Stack.Screen
         name="CreateJob"
         component={CreateJobScreen}
-        options={{ title: 'Post a Job' }}
+        options={{ title: 'Publicar Vaga' }}
       />
-      <Stack.Screen name="EditJob" component={EditJobScreen} options={{ title: 'Edit Job' }} />
+      <Stack.Screen name="EditJob" component={EditJobScreen} options={{ title: 'Editar Vaga' }} />
       <Stack.Screen
         name="BrowseJobs"
         component={BrowseJobsScreen}
-        options={{ title: 'Browse Jobs' }}
+        options={{ title: 'Explorar Vagas' }}
       />
-      <Stack.Screen name="MyBids" component={MyBidsScreen} options={{ title: 'My Bids' }} />
+      <Stack.Screen
+        name="MyBids"
+        component={MyBidsScreen}
+        options={{ title: 'Minhas Propostas' }}
+      />
       <Stack.Screen
         name="BidDetail"
         component={BidDetailScreen}
-        options={{ title: 'Bid Details' }}
+        options={{ title: 'Detalhes da Proposta' }}
       />
-      <Stack.Screen name="BidsList" component={BidsListScreen} options={{ title: 'Bids' }} />
+      <Stack.Screen name="BidsList" component={BidsListScreen} options={{ title: 'Propostas' }} />
+      <Stack.Screen
+        name="SendProposal"
+        component={SendProposalScreen}
+        options={{ title: 'Enviar Proposta' }}
+      />
     </Stack.Navigator>
   );
 }

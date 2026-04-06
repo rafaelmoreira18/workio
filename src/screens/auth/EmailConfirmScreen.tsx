@@ -7,7 +7,7 @@ type Props = AuthStackScreenProps<'EmailConfirm'>;
 export default function EmailConfirmScreen(_: Props) {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Check Your Email</Text>
+      <Text style={styles.text}>Verifique seu E-mail</Text>
     </View>
   );
 }

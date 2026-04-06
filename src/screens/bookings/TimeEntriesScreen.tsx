@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function TimeEntriesScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Time Entries</Text>
+      <Text style={styles.text}>Registro de Horas</Text>
     </View>
   );
 }

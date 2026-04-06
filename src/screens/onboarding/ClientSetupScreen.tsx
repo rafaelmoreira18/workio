@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function ClientSetupScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Client Setup</Text>
+      <Text style={styles.text}>Configuração de Cliente</Text>
     </View>
   );
 }

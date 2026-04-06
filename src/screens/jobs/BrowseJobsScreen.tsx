@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function BrowseJobsScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Browse Jobs</Text>
+      <Text style={styles.text}>Explorar Vagas</Text>
     </View>
   );
 }

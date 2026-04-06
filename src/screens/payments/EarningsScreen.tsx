@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function EarningsScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Earnings</Text>
+      <Text style={styles.text}>Ganhos</Text>
     </View>
   );
 }

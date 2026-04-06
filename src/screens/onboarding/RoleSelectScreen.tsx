@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function RoleSelectScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Select Your Role</Text>
+      <Text style={styles.text}>Selecione seu Perfil</Text>
     </View>
   );
 }

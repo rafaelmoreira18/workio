@@ -7,7 +7,7 @@ type Props = AuthStackScreenProps<'ResetPassword'>;
 export default function ResetPasswordScreen(_: Props) {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Reset Password</Text>
+      <Text style={styles.text}>Redefinir Senha</Text>
     </View>
   );
 }

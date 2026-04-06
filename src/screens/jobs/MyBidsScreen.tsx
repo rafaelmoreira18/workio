@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function MyBidsScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>My Bids</Text>
+      <Text style={styles.text}>Minhas Propostas</Text>
     </View>
   );
 }

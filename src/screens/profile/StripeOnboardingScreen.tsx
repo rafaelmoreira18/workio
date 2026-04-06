@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function StripeOnboardingScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Stripe Onboarding</Text>
+      <Text style={styles.text}>Configurar Pagamentos</Text>
     </View>
   );
 }

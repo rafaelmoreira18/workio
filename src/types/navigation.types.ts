@@ -31,8 +31,8 @@ export type MainTabParamList = {
   FeedTab: NavigatorScreenParams<FeedStackParamList>;
   JobsTab: NavigatorScreenParams<JobsStackParamList>;
   MessagesTab: NavigatorScreenParams<MessagesStackParamList>;
-  BookingsTab: NavigatorScreenParams<BookingsStackParamList>;
   ProfileTab: NavigatorScreenParams<ProfileStackParamList>;
+  BookingsTab: NavigatorScreenParams<BookingsStackParamList>;
 };
 
 // ---- Feed Stack ----
@@ -41,6 +41,7 @@ export type FeedStackParamList = {
   ContractorDetail: { contractorId: string };
   JobPostDetail: { jobPostId: string };
   Search: undefined;
+  CreateService: undefined;
 };
 
 // ---- Jobs Stack ----
@@ -53,25 +54,26 @@ export type JobsStackParamList = {
   MyBids: undefined;
   BidDetail: { bidId: string };
   BidsList: { jobPostId: string };
-};
-
-// ---- Messages Stack ----
-export type MessagesStackParamList = {
-  Inbox: undefined;
-  Chat: { conversationId: string; participantName: string };
+  SendProposal: { jobPostId: string; jobTitle: string };
 };
 
 // ---- Bookings Stack ----
 export type BookingsStackParamList = {
   BookingList: undefined;
   BookingDetail: { bookingId: string };
-  Checkout: { listingId?: string; bidId?: string };
+  Checkout: { listingId: string };
   Milestones: { bookingId: string };
   TimeEntries: { bookingId: string };
   Dispute: { bookingId: string };
   PaymentHistory: undefined;
   Earnings: undefined;
   LeaveReview: { bookingId: string };
+};
+
+// ---- Messages Stack ----
+export type MessagesStackParamList = {
+  Inbox: undefined;
+  Chat: { conversationId: string; participantName: string; contractorId?: string };
 };
 
 // ---- Profile Stack ----
@@ -111,11 +113,6 @@ export type JobsStackScreenProps<T extends keyof JobsStackParamList> = Composite
 
 export type MessagesStackScreenProps<T extends keyof MessagesStackParamList> = CompositeScreenProps<
   NativeStackScreenProps<MessagesStackParamList, T>,
-  BottomTabScreenProps<MainTabParamList>
->;
-
-export type BookingsStackScreenProps<T extends keyof BookingsStackParamList> = CompositeScreenProps<
-  NativeStackScreenProps<BookingsStackParamList, T>,
   BottomTabScreenProps<MainTabParamList>
 >;
 

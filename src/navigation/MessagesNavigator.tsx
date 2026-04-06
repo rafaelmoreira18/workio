@@ -16,7 +16,7 @@ export default function MessagesNavigator() {
         headerTitleStyle: { fontWeight: '600' },
       }}
     >
-      <Stack.Screen name="Inbox" component={InboxScreen} options={{ title: 'Messages' }} />
+      <Stack.Screen name="Inbox" component={InboxScreen} options={{ title: 'Mensagens' }} />
       <Stack.Screen
         name="Chat"
         component={ChatScreen}

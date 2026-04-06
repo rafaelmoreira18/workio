@@ -26,35 +26,35 @@ export default function BookingsNavigator() {
       <Stack.Screen
         name="BookingList"
         component={BookingListScreen}
-        options={{ title: 'Bookings' }}
+        options={{ title: 'Agendamentos' }}
       />
       <Stack.Screen
         name="BookingDetail"
         component={BookingDetailScreen}
-        options={{ title: 'Booking' }}
+        options={{ title: 'Agendamento' }}
       />
-      <Stack.Screen name="Checkout" component={CheckoutScreen} options={{ title: 'Checkout' }} />
       <Stack.Screen
-        name="Milestones"
-        component={MilestonesScreen}
-        options={{ title: 'Milestones' }}
+        name="Checkout"
+        component={CheckoutScreen}
+        options={{ title: 'Finalizar Pedido' }}
       />
+      <Stack.Screen name="Milestones" component={MilestonesScreen} options={{ title: 'Etapas' }} />
       <Stack.Screen
         name="TimeEntries"
         component={TimeEntriesScreen}
-        options={{ title: 'Time Log' }}
+        options={{ title: 'Registro de Horas' }}
       />
-      <Stack.Screen name="Dispute" component={DisputeScreen} options={{ title: 'Dispute' }} />
+      <Stack.Screen name="Dispute" component={DisputeScreen} options={{ title: 'Disputa' }} />
       <Stack.Screen
         name="PaymentHistory"
         component={PaymentHistoryScreen}
-        options={{ title: 'Payment History' }}
+        options={{ title: 'Histórico de Pagamentos' }}
       />
-      <Stack.Screen name="Earnings" component={EarningsScreen} options={{ title: 'Earnings' }} />
+      <Stack.Screen name="Earnings" component={EarningsScreen} options={{ title: 'Ganhos' }} />
       <Stack.Screen
         name="LeaveReview"
         component={LeaveReviewScreen}
-        options={{ title: 'Leave a Review' }}
+        options={{ title: 'Deixar Avaliação' }}
       />
     </Stack.Navigator>
   );

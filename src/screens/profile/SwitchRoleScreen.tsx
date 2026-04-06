@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function SwitchRoleScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Switch Role</Text>
+      <Text style={styles.text}>Trocar Função</Text>
     </View>
   );
 }

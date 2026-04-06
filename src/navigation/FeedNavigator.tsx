@@ -5,6 +5,7 @@ import HomeScreen from '@/screens/feed/HomeScreen';
 import ContractorDetailScreen from '@/screens/feed/ContractorDetailScreen';
 import JobPostDetailScreen from '@/screens/feed/JobPostDetailScreen';
 import SearchScreen from '@/screens/feed/SearchScreen';
+import CreateServiceScreen from '@/screens/profile/CreateServiceScreen';
 import { colors } from '@/theme';
 
 const Stack = createNativeStackNavigator<FeedStackParamList>();
@@ -22,14 +23,19 @@ export default function FeedNavigator() {
       <Stack.Screen
         name="ContractorDetail"
         component={ContractorDetailScreen}
-        options={{ title: 'Profile' }}
+        options={{ title: 'Perfil' }}
       />
       <Stack.Screen
         name="JobPostDetail"
         component={JobPostDetailScreen}
-        options={{ title: 'Job Post' }}
+        options={{ title: 'Vaga' }}
       />
-      <Stack.Screen name="Search" component={SearchScreen} options={{ title: 'Search' }} />
+      <Stack.Screen name="Search" component={SearchScreen} options={{ title: 'Pesquisar' }} />
+      <Stack.Screen
+        name="CreateService"
+        component={CreateServiceScreen}
+        options={{ title: 'Publicar Serviço' }}
+      />
     </Stack.Navigator>
   );
 }

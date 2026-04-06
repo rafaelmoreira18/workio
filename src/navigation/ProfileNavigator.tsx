@@ -27,48 +27,48 @@ export default function ProfileNavigator() {
       <Stack.Screen
         name="ProfileView"
         component={ProfileViewScreen}
-        options={{ title: 'Profile' }}
+        options={{ title: 'Perfil' }}
       />
       <Stack.Screen
         name="EditProfile"
         component={EditProfileScreen}
-        options={{ title: 'Edit Profile' }}
+        options={{ title: 'Editar Perfil' }}
       />
       <Stack.Screen
         name="ContractorDetail"
         component={ContractorDetailScreen}
-        options={{ title: 'Profile' }}
+        options={{ title: 'Perfil' }}
       />
       <Stack.Screen
         name="CreateService"
         component={CreateServiceScreen}
-        options={{ title: 'Add Service' }}
+        options={{ title: 'Adicionar Serviço' }}
       />
       <Stack.Screen
         name="EditService"
         component={EditServiceScreen}
-        options={{ title: 'Edit Service' }}
+        options={{ title: 'Editar Serviço' }}
       />
-      <Stack.Screen name="Reviews" component={ReviewsScreen} options={{ title: 'Reviews' }} />
+      <Stack.Screen name="Reviews" component={ReviewsScreen} options={{ title: 'Avaliações' }} />
       <Stack.Screen
         name="SwitchRole"
         component={SwitchRoleScreen}
-        options={{ title: 'Switch Role' }}
+        options={{ title: 'Trocar Função' }}
       />
       <Stack.Screen
         name="StripeOnboarding"
         component={StripeOnboardingScreen}
-        options={{ title: 'Payments Setup' }}
+        options={{ title: 'Configurar Pagamentos' }}
       />
       <Stack.Screen
         name="StripeReturn"
         component={StripeReturnScreen}
-        options={{ title: 'Payments' }}
+        options={{ title: 'Pagamentos' }}
       />
       <Stack.Screen
         name="NotificationSettings"
         component={NotificationSettingsScreen}
-        options={{ title: 'Notifications' }}
+        options={{ title: 'Notificações' }}
       />
     </Stack.Navigator>
   );

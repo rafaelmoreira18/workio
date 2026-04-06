@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function BookingListScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Bookings</Text>
+      <Text style={styles.text}>Agendamentos</Text>
     </View>
   );
 }

@@ -7,7 +7,7 @@ type Props = AuthStackScreenProps<'Login'>;
 export default function LoginScreen(_: Props) {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Login Screen</Text>
+      <Text style={styles.text}>Tela de Login</Text>
     </View>
   );
 }

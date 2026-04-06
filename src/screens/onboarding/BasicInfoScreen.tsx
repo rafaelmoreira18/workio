@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function BasicInfoScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Basic Info</Text>
+      <Text style={styles.text}>Informações Básicas</Text>
     </View>
   );
 }

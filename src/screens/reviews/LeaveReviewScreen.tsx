@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function LeaveReviewScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Leave Review</Text>
+      <Text style={styles.text}>Deixar Avaliação</Text>
     </View>
   );
 }

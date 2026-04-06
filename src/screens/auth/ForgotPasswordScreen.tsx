@@ -7,7 +7,7 @@ type Props = AuthStackScreenProps<'ForgotPassword'>;
 export default function ForgotPasswordScreen(_: Props) {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Forgot Password</Text>
+      <Text style={styles.text}>Esqueceu a Senha</Text>
     </View>
   );
 }

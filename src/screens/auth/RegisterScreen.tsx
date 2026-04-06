@@ -7,7 +7,7 @@ type Props = AuthStackScreenProps<'Register'>;
 export default function RegisterScreen(_: Props) {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Register Screen</Text>
+      <Text style={styles.text}>Criar Conta</Text>
     </View>
   );
 }

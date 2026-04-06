@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function CheckoutScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Checkout</Text>
+      <Text style={styles.text}>Finalizar Pedido</Text>
     </View>
   );
 }

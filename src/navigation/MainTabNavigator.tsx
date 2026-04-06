@@ -1,19 +1,14 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { Text } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import type { MainTabParamList } from '@/types/navigation.types';
 import FeedNavigator from './FeedNavigator';
 import JobsNavigator from './JobsNavigator';
 import MessagesNavigator from './MessagesNavigator';
-import BookingsNavigator from './BookingsNavigator';
 import ProfileNavigator from './ProfileNavigator';
 import { colors } from '@/theme';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
-
-function TabIcon({ icon, focused }: { icon: string; focused: boolean }) {
-  return <Text style={{ fontSize: 22, opacity: focused ? 1 : 0.5 }}>{icon}</Text>;
-}
 
 export default function MainTabNavigator() {
   return (
@@ -32,40 +27,48 @@ export default function MainTabNavigator() {
         name="FeedTab"
         component={FeedNavigator}
         options={{
-          tabBarLabel: 'Feed',
-          tabBarIcon: ({ focused }) => <TabIcon icon="🏠" focused={focused} />,
+          tabBarLabel: 'Início',
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons name={focused ? 'home' : 'home-outline'} size={size} color={color} />
+          ),
         }}
       />
       <Tab.Screen
         name="JobsTab"
         component={JobsNavigator}
         options={{
-          tabBarLabel: 'Jobs',
-          tabBarIcon: ({ focused }) => <TabIcon icon="💼" focused={focused} />,
+          tabBarLabel: 'Vagas',
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? 'briefcase' : 'briefcase-outline'}
+              size={size}
+              color={color}
+            />
+          ),
         }}
       />
       <Tab.Screen
         name="MessagesTab"
         component={MessagesNavigator}
         options={{
-          tabBarLabel: 'Messages',
-          tabBarIcon: ({ focused }) => <TabIcon icon="💬" focused={focused} />,
-        }}
-      />
-      <Tab.Screen
-        name="BookingsTab"
-        component={BookingsNavigator}
-        options={{
-          tabBarLabel: 'Bookings',
-          tabBarIcon: ({ focused }) => <TabIcon icon="📋" focused={focused} />,
+          tabBarLabel: 'Mensagens',
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? 'chatbubbles' : 'chatbubbles-outline'}
+              size={size}
+              color={color}
+            />
+          ),
         }}
       />
       <Tab.Screen
         name="ProfileTab"
         component={ProfileNavigator}
         options={{
-          tabBarLabel: 'Profile',
-          tabBarIcon: ({ focused }) => <TabIcon icon="👤" focused={focused} />,
+          tabBarLabel: 'Perfil',
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons name={focused ? 'person' : 'person-outline'} size={size} color={color} />
+          ),
         }}
       />
     </Tab.Navigator>

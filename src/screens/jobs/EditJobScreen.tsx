@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from 'react-native';
 export default function EditJobScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Edit Job</Text>
+      <Text style={styles.text}>Editar Vaga</Text>
     </View>
   );
 }
