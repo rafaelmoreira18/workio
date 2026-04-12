@@ -4,8 +4,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { colors } from '@/theme';
-import { mockJobPosts, type ServiceCategory, type JobPost } from '@/lib/mockData';
+import { type ServiceCategory, type JobPost } from '@/lib/mockData';
 import { useAuthStore } from '@/stores/authStore';
+import { useJobsStore } from '@/stores/jobsStore';
+import { useConversationsStore } from '@/stores/conversationsStore';
 import type { JobsStackParamList } from '@/types/navigation.types';
 
 const categories: ServiceCategory[] = [
@@ -21,7 +23,7 @@ const categories: ServiceCategory[] = [
 
 type Nav = NativeStackNavigationProp<JobsStackParamList, 'JobList'>;
 
-function JobCard({ job, onProposal }: { job: JobPost; onProposal: () => void }) {
+function JobCard({ job, onMessage }: { job: JobPost; onMessage: () => void }) {
   return (
     <TouchableOpacity style={styles.card} activeOpacity={0.8}>
       <View style={styles.cardTop}>
@@ -53,8 +55,14 @@ function JobCard({ job, onProposal }: { job: JobPost; onProposal: () => void }) 
           </View>
         </View>
       </View>
-      <TouchableOpacity style={styles.applyBtn} onPress={onProposal}>
-        <Text style={styles.applyBtnText}>Enviar Proposta</Text>
+      <TouchableOpacity style={styles.applyBtn} onPress={onMessage}>
+        <Ionicons
+          name="chatbubble-outline"
+          size={15}
+          color={colors.primary}
+          style={{ marginRight: 6 }}
+        />
+        <Text style={styles.applyBtnText}>Enviar Mensagem</Text>
       </TouchableOpacity>
     </TouchableOpacity>
   );
@@ -62,11 +70,14 @@ function JobCard({ job, onProposal }: { job: JobPost; onProposal: () => void }) 
 
 export default function JobListScreen() {
   const navigation = useNavigation<Nav>();
+  const rootNavigation = useNavigation<any>(); // eslint-disable-line @typescript-eslint/no-explicit-any
   const activeRole = useAuthStore((s) => s.activeRole);
+  const jobs = useJobsStore((s) => s.jobs);
+  const getOrCreateConversation = useConversationsStore((s) => s.getOrCreateConversation);
   const [selectedCategory, setSelectedCategory] = useState<ServiceCategory | null>(null);
   const [search, setSearch] = useState('');
 
-  const filtered = mockJobPosts.filter((j) => {
+  const filtered = jobs.filter((j) => {
     const matchCat = selectedCategory ? j.category === selectedCategory : true;
     const matchSearch = search.trim()
       ? j.title.toLowerCase().includes(search.toLowerCase()) ||
@@ -134,9 +145,13 @@ export default function JobListScreen() {
           <JobCard
             key={job.id}
             job={job}
-            onProposal={() =>
-              navigation.navigate('SendProposal', { jobPostId: job.id, jobTitle: job.title })
-            }
+            onMessage={() => {
+              const convId = getOrCreateConversation(job.postedBy);
+              rootNavigation.navigate('MessagesTab', {
+                screen: 'Chat',
+                params: { conversationId: convId, participantName: job.postedBy },
+              });
+            }}
           />
         ))}
         {filtered.length === 0 && (
@@ -248,7 +263,9 @@ const styles = StyleSheet.create({
     borderColor: colors.primary,
     borderRadius: 8,
     paddingVertical: 10,
+    flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
   },
   applyBtnText: { fontSize: 14, fontWeight: '600', color: colors.primary },
   empty: { alignItems: 'center', paddingVertical: 48 },

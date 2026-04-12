@@ -54,7 +54,6 @@ export type JobsStackParamList = {
   MyBids: undefined;
   BidDetail: { bidId: string };
   BidsList: { jobPostId: string };
-  SendProposal: { jobPostId: string; jobTitle: string };
 };
 
 // ---- Bookings Stack ----

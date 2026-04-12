@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   View,
   Text,
@@ -12,8 +12,9 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { colors } from '@/theme';
-import { mockConversations, type Message } from '@/lib/mockData';
+import { useConversationsStore } from '@/stores/conversationsStore';
 import type { MessagesStackParamList } from '@/types/navigation.types';
+import type { Message } from '@/lib/mockData';
 
 type Route = RouteProp<MessagesStackParamList, 'Chat'>;
 
@@ -43,23 +44,24 @@ export default function ChatScreen() {
   const route = useRoute<Route>();
   const { conversationId, participantName } = route.params;
 
-  const existing = mockConversations.find((c) => c.id === conversationId);
-  const [messages, setMessages] = useState<Message[]>(existing?.messages ?? []);
+  const conversations = useConversationsStore((s) => s.conversations);
+  const addMessage = useConversationsStore((s) => s.addMessage);
+  const markAsRead = useConversationsStore((s) => s.markAsRead);
+
+  const conv = conversations.find((c) => c.id === conversationId);
+  const messages = conv?.messages ?? [];
+
   const [input, setInput] = useState('');
   const listRef = useRef<FlatList<Message>>(null);
+
+  useEffect(() => {
+    markAsRead(conversationId);
+  }, [conversationId, markAsRead]);
 
   function sendMessage() {
     const text = input.trim();
     if (!text) return;
-
-    const newMsg: Message = {
-      id: `m${Date.now()}`,
-      text,
-      sentByMe: true,
-      timestamp: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
-    };
-
-    setMessages((prev) => [...prev, newMsg]);
+    addMessage(conversationId, text);
     setInput('');
     setTimeout(() => listRef.current?.scrollToEnd({ animated: true }), 100);
   }

@@ -1,12 +1,18 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { colors } from '@/theme';
-import { mockConversations, type Conversation } from '@/lib/mockData';
+import { useConversationsStore } from '@/stores/conversationsStore';
+import type { MessagesStackParamList } from '@/types/navigation.types';
+import type { Conversation } from '@/lib/mockData';
 
-function ConversationItem({ conv }: { conv: Conversation }) {
+type Nav = NativeStackNavigationProp<MessagesStackParamList, 'Inbox'>;
+
+function ConversationItem({ conv, onPress }: { conv: Conversation; onPress: () => void }) {
   return (
-    <TouchableOpacity style={styles.item} activeOpacity={0.7}>
+    <TouchableOpacity style={styles.item} activeOpacity={0.7} onPress={onPress}>
       <View style={styles.avatar}>
         <Text style={styles.avatarText}>{conv.participantName[0]}</Text>
         {conv.unread > 0 && (
@@ -26,7 +32,7 @@ function ConversationItem({ conv }: { conv: Conversation }) {
           style={[styles.lastMessage, conv.unread > 0 && styles.lastMessageUnread]}
           numberOfLines={1}
         >
-          {conv.lastMessage}
+          {conv.lastMessage || 'Iniciar conversa'}
         </Text>
       </View>
     </TouchableOpacity>
@@ -34,6 +40,9 @@ function ConversationItem({ conv }: { conv: Conversation }) {
 }
 
 export default function InboxScreen() {
+  const navigation = useNavigation<Nav>();
+  const conversations = useConversationsStore((s) => s.conversations);
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -44,7 +53,7 @@ export default function InboxScreen() {
       </View>
 
       <ScrollView style={styles.list} showsVerticalScrollIndicator={false}>
-        {mockConversations.length === 0 ? (
+        {conversations.length === 0 ? (
           <View style={styles.empty}>
             <Ionicons name="chatbubbles-outline" size={56} color={colors.gray300} />
             <Text style={styles.emptyTitle}>Nenhuma conversa ainda</Text>
@@ -53,7 +62,18 @@ export default function InboxScreen() {
             </Text>
           </View>
         ) : (
-          mockConversations.map((conv) => <ConversationItem key={conv.id} conv={conv} />)
+          conversations.map((conv) => (
+            <ConversationItem
+              key={conv.id}
+              conv={conv}
+              onPress={() =>
+                navigation.navigate('Chat', {
+                  conversationId: conv.id,
+                  participantName: conv.participantName,
+                })
+              }
+            />
+          ))
         )}
       </ScrollView>
     </View>

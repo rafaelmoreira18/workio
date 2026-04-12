@@ -13,7 +13,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { colors } from '@/theme';
-import { mockJobPosts, mockProfile, type ServiceCategory } from '@/lib/mockData';
+import { mockProfile, type ServiceCategory } from '@/lib/mockData';
+import { useJobsStore } from '@/stores/jobsStore';
 import type { JobsStackParamList } from '@/types/navigation.types';
 
 type Nav = NativeStackNavigationProp<JobsStackParamList, 'CreateJob'>;
@@ -55,6 +56,7 @@ function validate(fields: {
 
 export default function CreateJobScreen() {
   const navigation = useNavigation<Nav>();
+  const addJob = useJobsStore((s) => s.addJob);
 
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState<ServiceCategory | null>(null);
@@ -73,25 +75,21 @@ export default function CreateJobScreen() {
     }
 
     setSubmitting(true);
-    setTimeout(() => {
-      // Add to mock list — swap for Supabase insert later
-      mockJobPosts.unshift({
-        id: `j${Date.now()}`,
-        title: title.trim(),
-        category: category!,
-        description: description.trim(),
-        location: location.trim(),
-        budget: parseFloat(budget),
-        postedBy: mockProfile.display_name,
-        postedAt: 'agora',
-        bids: 0,
-      });
-
-      setSubmitting(false);
-      Alert.alert('Vaga publicada!', 'Sua vaga foi publicada com sucesso.', [
-        { text: 'OK', onPress: () => navigation.goBack() },
-      ]);
-    }, 600);
+    addJob({
+      id: `user-${Date.now()}`,
+      title: title.trim(),
+      category: category!,
+      description: description.trim(),
+      location: location.trim(),
+      budget: parseFloat(budget),
+      postedBy: mockProfile.display_name,
+      postedAt: 'agora',
+      bids: 0,
+    });
+    setSubmitting(false);
+    Alert.alert('Vaga publicada!', 'Sua vaga foi publicada com sucesso.', [
+      { text: 'OK', onPress: () => navigation.goBack() },
+    ]);
   }
 
   return (

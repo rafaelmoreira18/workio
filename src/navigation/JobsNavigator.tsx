@@ -9,7 +9,6 @@ import BrowseJobsScreen from '@/screens/jobs/BrowseJobsScreen';
 import MyBidsScreen from '@/screens/jobs/MyBidsScreen';
 import BidDetailScreen from '@/screens/jobs/BidDetailScreen';
 import BidsListScreen from '@/screens/jobs/BidsListScreen';
-import SendProposalScreen from '@/screens/jobs/SendProposalScreen';
 import { colors } from '@/theme';
 
 const Stack = createNativeStackNavigator<JobsStackParamList>();
@@ -51,11 +50,6 @@ export default function JobsNavigator() {
         options={{ title: 'Detalhes da Proposta' }}
       />
       <Stack.Screen name="BidsList" component={BidsListScreen} options={{ title: 'Propostas' }} />
-      <Stack.Screen
-        name="SendProposal"
-        component={SendProposalScreen}
-        options={{ title: 'Enviar Proposta' }}
-      />
     </Stack.Navigator>
   );
 }
